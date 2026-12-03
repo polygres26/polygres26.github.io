@@ -1,8 +1,9 @@
 # Sayonora — Docker
 
 Public packaging and documentation for the Sayonora project's two tools: **Ferry**
-(migration assessment) and **Warp** (protocol gateway). Their source repos are private; this
-repo is the public surface — prebuilt images, architecture, and how to run them.
+(migration assessment) and **Warp** (protocol gateway). Their source is public, under the MIT license, in
+[polygres26/Docker](https://github.com/polygres26/Docker); this repo is the website and packaging side — prebuilt
+images, architecture, and how to run them.
 
 ## What's here
 
@@ -66,13 +67,15 @@ running against these published images directly, no source checkout required. Se
 
 ## Image packaging reference
 
-`warp/` and `dms/` in this repo hold the actual `Dockerfile`s and `docker-compose.yml`s
-these images are built from, plus their own module-specific docs (build stages, configuration,
-data persistence). They won't build standalone from this repo alone — the Dockerfiles `COPY` from
-`wire/` and `dms/` (formerly `advisor/`), which live in Sayonora's private source repos — they're
-included here for transparency into exactly how each image is put together, not as a
-build-it-yourself path.
+`warp/` and `ferry/` in this repo hold the `Dockerfile`s and `docker-compose.yml`s
+for these images, plus their own module-specific docs (build stages, configuration,
+data persistence). The copies here don't build from this repo: they `COPY` from `wire/` and `dms/`
+source folders that aren't in it. To build from source, use the Dockerfiles under
+[`docker/` in polygres26/Docker](https://github.com/polygres26/Docker/tree/main/docker), which `COPY`
+from the `Warp/` and `Ferry/` folders of that repository.
 
 ## License
 
-MIT — see each image's own repo for details.
+Everything here is free for everyone: no license key, no limits. Warp, Ferry, the migration engine
+and Shim are released under the MIT license; see the `LICENSE` file in each of their folders in
+[polygres26/Docker](https://github.com/polygres26/Docker).
